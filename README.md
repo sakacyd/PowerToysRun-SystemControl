@@ -6,9 +6,7 @@ A [PowerToys Run](https://learn.microsoft.com/en-us/windows/powertoys/run) plugi
 
 ## Demo
 
-<video src="docs/videos/usage.mp4" controls></video>
-
-[Download the demo video](docs/videos/usage.mp4)
+![SystemControl demo](docs/videos/usage.gif)
 
 ## Requirements
 
