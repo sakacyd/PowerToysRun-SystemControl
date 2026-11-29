@@ -1,0 +1,14 @@
+{
+  "ID": "F2C4E3B1A6D748C5B9E0A1D2C3F4E5D6",
+  "ActionKeyword": "*",
+  "IsGlobal": true,
+  "Name": "SystemControl",
+  "Author": "saka",
+  "Version": "1.1.0",
+  "Language": "csharp",
+  "Description": "Show Windows status values in PowerToys Run",
+  "Website": "https://github.com/sakacyd/PowerToysRun-SystemControl",
+  "ExecuteFileName": "Community.PowerToys.Run.Plugin.SystemControl.dll",
+  "IcoPathDark": "Images\\timeDate.dark.png",
+  "IcoPathLight": "Images\\timeDate.light.png"
+}
