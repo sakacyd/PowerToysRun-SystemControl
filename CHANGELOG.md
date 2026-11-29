@@ -2,14 +2,14 @@
 
 ## 1.1.0 - 2026-11-28
 
-Segoe Fluent Icons untuk ketujuh hasil query, dengan ikon dinamis sesuai status Windows.
+Segoe Fluent Icons for all seven query results, with icons that change with the current Windows status.
 
-- Ikon dirender sebagai glyph `Segoe Fluent Icons` pada bitmap 48×48 @192 DPI, di tengah kolom ikon.
-- Baterai: `Battery0`–`Battery10` atau `BatteryCharging0`–`BatteryCharging10`, termasuk perbaikan `BatteryCharging9` (`U+E83E`) saat baterai 91% sedang dicharge.
-- Wi-Fi: `Wifi`, `Wifi1`, `Wifi2`, atau `Wifi3` dari `wlanSignalQuality` yang terbaca benar (offset struct `WLAN_CONNECTION_ATTRIBUTES` diperbaiki).
-- Volume: `Volume0`–`Volume3` atau `Mute`.
-- Notifikasi: `ActionCenterNotification` atau `ActionCenterQuietNotification`; `notification` menjadi alias penuh `notifications`.
-- `battery` menampilkan persentase sebagai Title; Enter membuka Quick Settings, Ctrl+C menyalin angka.
-- Tema light/dark mengikuti host PowerToys Run.
+- Icons are rendered as `Segoe Fluent Icons` glyphs on a 48×48 bitmap at 192 DPI, centered in the icon column.
+- Battery: `Battery0`–`Battery10` or `BatteryCharging0`–`BatteryCharging10`, including the fix for `BatteryCharging9` (`U+E83E`) when the battery is at 91% and charging.
+- Wi-Fi: `Wifi`, `Wifi1`, `Wifi2`, or `Wifi3`, from a correctly read `wlanSignalQuality` (the `WLAN_CONNECTION_ATTRIBUTES` struct offset was fixed).
+- Volume: `Volume0`–`Volume3` or `Mute`.
+- Notifications: `ActionCenterNotification` or `ActionCenterQuietNotification`; `notification` became a full alias of `notifications`.
+- `battery` now shows the percentage as the title; Enter opens Quick Settings and Ctrl+C copies the number.
+- Light/dark themes follow the PowerToys Run host.
 
-Verifikasi: 73 tes lulus (Debug dan Release), build Release 0 warning, dan tampilan diperiksa di PowerToys Run.
+Verified with 73 passing tests (Debug and Release), a warning-free Release build, and a visual check in PowerToys Run.

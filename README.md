@@ -4,6 +4,12 @@ A [PowerToys Run](https://learn.microsoft.com/en-us/windows/powertoys/run) plugi
 
 ![SystemControl showing battery percentage in PowerToys Run](docs/images/usage.png)
 
+## Demo
+
+<video src="docs/videos/usage.mp4" controls></video>
+
+[Download the demo video](docs/videos/usage.mp4)
+
 ## Requirements
 
 - Windows 11 with PowerToys Run enabled
@@ -11,6 +17,7 @@ A [PowerToys Run](https://learn.microsoft.com/en-us/windows/powertoys/run) plugi
 - x64. ARM64 is not built or tested yet.
 
 ## Installation
+
 1. Download `SystemControl-1.1.0-x64.zip` from the [latest release](https://github.com/sakacyd/PowerToysRun-SystemControl/releases/latest).
 2. Close PowerToys.
 3. Extract the archive into `%LocalAppData%\Microsoft\PowerToys\PowerToys Run\Plugins`, so the `SystemControl` folder sits alongside the other plugin folders.
@@ -38,4 +45,4 @@ No configuration is required. `percentage` and `percentages` are aliases, as are
 
 ## License
 
-[MIT](LICENSE). Community plugin listing: [awesome-powertoys-run-plugins](https://github.com/hlaueriksson/awesome-powertoys-run-plugins).
+[MIT](LICENSE).
