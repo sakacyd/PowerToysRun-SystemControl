@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 - 2026-12-15
 
 - Partial prefixes (`bat`, `per`, `wi`, `vol`, `not`) now match commands incrementally instead of requiring the full keyword.
 - Prefix matches now rank by completeness: exact matches score 100, and shorter prefixes score lower.

@@ -16,7 +16,7 @@ A [PowerToys Run](https://learn.microsoft.com/en-us/windows/powertoys/run) plugi
 
 ## Installation
 
-1. Download `SystemControl-1.1.0-x64.zip` from the [latest release](https://github.com/sakacyd/PowerToysRun-SystemControl/releases/latest).
+1. Download `SystemControl-1.1.1-x64.zip` from the [latest release](https://github.com/sakacyd/PowerToysRun-SystemControl/releases/latest).
 2. Close PowerToys.
 3. Extract the archive into `%LocalAppData%\Microsoft\PowerToys\PowerToys Run\Plugins`, so the `SystemControl` folder sits alongside the other plugin folders.
 4. Start PowerToys. The plugin is global: no action keyword or setup is needed.

@@ -4,7 +4,7 @@
   "IsGlobal": true,
   "Name": "SystemControl",
   "Author": "saka",
-  "Version": "1.1.0",
+  "Version": "1.1.1",
   "Language": "csharp",
   "Description": "Show Windows status values in PowerToys Run",
   "Website": "https://github.com/sakacyd/PowerToysRun-SystemControl",
