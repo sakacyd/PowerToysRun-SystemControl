@@ -77,22 +77,23 @@ public sealed class Main : IPlugin, IContextMenu
     public List<Result> Query(Query query)
     {
         var input = string.IsNullOrEmpty(query.Search) ? query.RawQuery : query.Search;
-        var firstWord = input.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+        var normalized = (input ?? string.Empty).Trim().ToLowerInvariant();
+        var firstWord = normalized.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
 
-        if (firstWord is "notification" or "notifications")
+        if (PrefixScore(firstWord, "notification", "notifications") is int notificationScore && notificationScore > 0)
         {
             var summary = _statusProvider.GetNotificationSummary();
             var title = string.IsNullOrWhiteSpace(summary) ? "No new notification" : summary;
             var glyph = _statusProvider.GetNotificationsQuiet() ? '\uEE7A' : '\uE7E7';
             return
             [
-                CreateResult(title, NotificationsSubtitle, glyph,
+                CreateResult(title, NotificationsSubtitle, glyph, notificationScore,
                     _ => _panelLauncher.OpenNotificationCenter()
                         || _panelLauncher.OpenSettings("ms-settings:notifications")),
             ];
         }
 
-        if (firstWord is "volume")
+        if (PrefixScore(firstWord, "volume") is int volumeScore && volumeScore > 0)
         {
             var level = _statusProvider.GetMasterVolumeLevelScalar();
             var percent = (int)Math.Round(level * 100);
@@ -100,37 +101,38 @@ public sealed class Main : IPlugin, IContextMenu
             var title = $"{percent}%" + (muted ? " (muted)" : string.Empty);
             return
             [
-                CreateResult(title, VolumeSubtitle, VolumeGlyph(level, muted),
+                CreateResult(title, VolumeSubtitle, VolumeGlyph(level, muted), volumeScore,
                     _ => _panelLauncher.OpenQuickSettings()
                         || _panelLauncher.OpenSettings("ms-settings:sound")),
             ];
         }
 
-        if (firstWord is "battery")
+        if (PrefixScore(firstWord, "battery") is int batteryScore && batteryScore > 0)
         {
             var value = _statusProvider.GetBatteryPercentage();
             return
             [
                 CreateResult(value == 0xFF ? "unknown" : value.ToString(), BatterySubtitle,
-                    BatteryGlyph(value, _statusProvider.GetBatteryCharging()),
+                    BatteryGlyph(value, _statusProvider.GetBatteryCharging()), batteryScore,
                     _ => _panelLauncher.OpenQuickSettings()
                         || _panelLauncher.OpenSettings("ms-settings:batterysaver")),
             ];
         }
 
-        if (firstWord is "wifi")
+        if (PrefixScore(firstWord, "wifi") is int wifiScore && wifiScore > 0)
         {
             var ssid = _statusProvider.GetWiFiSsid();
             var title = string.IsNullOrWhiteSpace(ssid) ? "No connected Wi-Fi network" : ssid;
             return
             [
-                CreateResult(title, WifiSubtitle, WifiGlyph(ssid, _statusProvider.GetWiFiSignalPercent()),
+                CreateResult(title, WifiSubtitle, WifiGlyph(ssid, _statusProvider.GetWiFiSignalPercent()), wifiScore,
                     _ => _panelLauncher.OpenQuickSettings()
                         || _panelLauncher.OpenSettings("ms-settings:network-wifi")),
             ];
         }
 
-        if (firstWord is not ("percentage" or "percentages"))
+        var percentageScore = PrefixScore(firstWord, "percentage", "percentages");
+        if (percentageScore == 0)
         {
             return [];
         }
@@ -140,7 +142,7 @@ public sealed class Main : IPlugin, IContextMenu
         return
         [
             CreateResult(batteryTitle, PercentageSubtitle,
-                BatteryGlyph(batteryValue, _statusProvider.GetBatteryCharging()),
+                BatteryGlyph(batteryValue, _statusProvider.GetBatteryCharging()), percentageScore,
                 _ =>
                 {
                     _clipboard.SetText(batteryTitle);
@@ -199,11 +201,34 @@ public sealed class Main : IPlugin, IContextMenu
         return menus;
     }
 
-    private Result CreateResult(string title, string subtitle, char glyph, Func<ActionContext, bool> action) => new()
+    // Exact match scores 100. A prefix scores 50 plus up to 50 by completeness, so longer prefixes rank higher.
+    private static int PrefixScore(string? input, params string[] keywords)
+    {
+        if (string.IsNullOrEmpty(input))
+        {
+            return 0;
+        }
+
+        var best = 0;
+        foreach (var keyword in keywords)
+        {
+            if (keyword.StartsWith(input, StringComparison.Ordinal))
+            {
+                var score = input.Length == keyword.Length
+                    ? 100
+                    : 50 + 50 * input.Length / keyword.Length;
+                best = Math.Max(best, score);
+            }
+        }
+
+        return best;
+    }
+
+    private Result CreateResult(string title, string subtitle, char glyph, int score, Func<ActionContext, bool> action) => new()
     {
         Title = title,
         SubTitle = subtitle,
-        Score = 100,
+        Score = score,
         Glyph = glyph.ToString(),
         FontFamily = FontFamily,
         Icon = () => GlyphIcon.Create(glyph, _themeProvider?.IsDark == true ? Colors.White : Colors.Black),
